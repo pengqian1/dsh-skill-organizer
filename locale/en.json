@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skill Organizer",
+    "description": "Make DeepSeek Harness's / menu usable: Chinese display names for your skills, categories, pinning, soft hide (model can still use), disable/block, slide-in details, usage statistics, and AI organizing with the current conversation model. Built-in system skills stay read-only and are never translated, sorted, hidden, or modified; no SKILL.md is ever changed.",
+    "detail": "docs/DETAIL.md"
+  }
+}

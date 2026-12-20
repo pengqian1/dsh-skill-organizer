@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f8cff"/>
+      <stop offset="0.55" stop-color="#8f78ff"/>
+      <stop offset="1" stop-color="#b690ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#bg)"/>
+  <rect x="4.8" y="4.8" width="54.4" height="54.4" rx="17.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6"/>
+  <rect x="13" y="13" width="16" height="16" rx="5" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.7"/>
+  <rect x="35" y="13" width="16" height="16" rx="5" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.7"/>
+  <rect x="13" y="35" width="16" height="16" rx="5" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.7"/>
+  <path d="M41 32.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L41 47.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L41 32.6z" fill="#ffffff" fill-opacity="0.95"/>
+</svg>

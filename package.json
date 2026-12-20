@@ -1,0 +1,68 @@
+{
+  "name": "dsh-skill-organizer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "技能整理器 — 让 DSH 的 / 菜单更好用：用户技能中文化、分类、常用置顶、软隐藏、停用/屏蔽、调用统计与 AI 自动整理；系统技能只读保护。",
+  "license": "MIT",
+  "icon": "assets/icon-180.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "locale/",
+    "docs/",
+    "assets/",
+    "screenshots.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-input-trigger"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "scripts": {
+    "test": "node test/run.mjs && node test/integration.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "skill-manager",
+    "i18n",
+    "chinese",
+    "ai",
+    "statistics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pengqian1/dsh-skill-organizer.git"
+  },
+  "homepage": "https://github.com/pengqian1/dsh-skill-organizer#readme",
+  "bugs": {
+    "url": "https://github.com/pengqian1/dsh-skill-organizer/issues"
+  }
+}
