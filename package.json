@@ -64,5 +64,45 @@
   "homepage": "https://github.com/pengqian1/dsh-skill-organizer#readme",
   "bugs": {
     "url": "https://github.com/pengqian1/dsh-skill-organizer/issues"
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-cordis",
+      "artifact": "cordis.patch.yml"
+    },
+    "install": {
+      "mode": "guided",
+      "adapter": "harness-cordis",
+      "failurePolicy": "manual",
+      "touchesCurrentBeforeActivation": false
+    },
+    "lifecycle": {
+      "activation": "immediate",
+      "dispose": "supported"
+    },
+    "permissions": [
+      "filesystem:read",
+      "filesystem:write",
+      "network:host-services"
+    ],
+    "compatibility": {
+      "dshVersions": [
+        "0.3.0-rc.4"
+      ]
+    },
+    "capability": {
+      "id": "dsh-skill-organizer-panel",
+      "kind": "ui",
+      "invocation": "打开 DSH 侧栏「技能整理器」面板，查看用户技能列表与 AI 智能整理入口",
+      "expected": "显示用户技能管理面板（中文名/分类/置顶/隐藏/停用）和使用统计标签页"
+    },
+    "evidence": {
+      "install": null,
+      "failureIsolation": null,
+      "hotReload": null,
+      "remove": null
+    }
   }
 }
