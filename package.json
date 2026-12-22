@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-organizer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "技能整理器 — 让 DSH 的 / 菜单更好用：用户技能中文化、分类、常用置顶、软隐藏、停用/屏蔽、调用统计与 AI 自动整理；系统技能只读保护。",
   "license": "MIT",
