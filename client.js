@@ -811,7 +811,12 @@
           var list = res.suggestions || [];
           if (!list.length) { setBusy(false); setToast('AI 没有返回可应用的整理建议，请稍后重试'); return; }
           // 翻译、分类、置顶属于安全且可撤销的整理，直接应用；隐藏属于停用操作，必须由用户确认。
-          var safe = list.filter(function (s) { return s.hidden !== true; });
+          var safe = list.filter(function (s) { return s.hidden !== true; }).map(function (s) {
+            // 兜底：即使旧版后端返回 hidden:false，也绝不把「取消隐藏」当安全建议自动应用。
+            var copy = {};
+            for (var k in s) if (k !== 'hidden' && Object.prototype.hasOwnProperty.call(s, k)) copy[k] = s[k];
+            return copy;
+          });
           var risky = list.filter(function (s) { return s.hidden === true; });
           var counts = { trans: 0, cat: 0, pin: 0 };
           for (var i = 0; i < safe.length; i++) {

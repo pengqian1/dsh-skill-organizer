@@ -227,6 +227,34 @@ await test('POST ai + apply: 只允许用户技能，建议先返回后应用', 
   assert.ok(!state.body.systemSkills.some((s) => s.titleZh));
 });
 
+await test('AI 应用不得取消用户隐藏：hidden:false 被忽略，hidden:true 才生效', async () => {
+  const hide = await request('update', 'POST', { name: 'meeting-minutes', patch: { hidden: true } });
+  assert.equal(hide.code, 200);
+  const ai = await request('ai', 'POST', { mode: 'organize', names: ['meeting-minutes'] });
+  assert.equal(ai.code, 200);
+  const suggestion = ai.body.suggestions.find((s) => s.name === 'meeting-minutes');
+  assert.ok(suggestion);
+  assert.equal('hidden' in suggestion, false, 'hidden:false 不应原样返回或被应用');
+  const auto = await request('apply', 'POST', { suggestions: ai.body.suggestions });
+  assert.equal(auto.code, 200);
+  let st = await request('state');
+  let meeting = st.body.skills.find((s) => s.name === 'meeting-minutes');
+  assert.equal(meeting.hidden, true, 'AI 整理后用户隐藏的技能必须仍然隐藏');
+  // 即使调用方直接传 hidden:false，也不能由 /apply 取消隐藏
+  const bypass = await request('apply', 'POST', { suggestions: [{ name: 'meeting-minutes', hidden: false }] });
+  assert.equal(bypass.code, 200);
+  st = await request('state');
+  meeting = st.body.skills.find((s) => s.name === 'meeting-minutes');
+  assert.equal(meeting.hidden, true);
+  // 用户确认后的 hidden:true 建议仍可生效
+  const hideByAi = await request('apply', 'POST', { suggestions: [{ name: 'code-review', hidden: true }] });
+  assert.equal(hideByAi.code, 200);
+  st = await request('state');
+  assert.equal(st.body.skills.find((s) => s.name === 'code-review').hidden, true);
+  await request('update', 'POST', { name: 'meeting-minutes', patch: { hidden: false } });
+  await request('update', 'POST', { name: 'code-review', patch: { hidden: false } });
+});
+
 await test('stats: 通过 skills.get 计数并可查询分类', async () => {
   await skillsService.get('meeting-minutes');
   await skillsService.get('meeting-minutes');

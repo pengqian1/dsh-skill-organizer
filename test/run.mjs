@@ -72,7 +72,7 @@ try {
 const { scanUserSkills } = await import('../lib/scan.js');
 const { loadState, updateSkillOverlay, updateSettings, defaultSettings, summarizeUsage } = await import('../lib/store.js');
 const { UsageTracker, classifyUsageSkill } = await import('../lib/stats.js');
-const { sanitizeSuggestions } = await import('../lib/ai.js');
+const { sanitizeSuggestions, buildOrganizeInput } = await import('../lib/ai.js');
 
 const fakeCtx = {
   skills: {
@@ -185,6 +185,17 @@ await test('ai: 建议只保留允许的技能名', () => {
   assert.equal(out.length, 2);
   assert.equal(out[0].titleZh, '会议纪要');
   assert.equal(out[1].category, undefined);
+});
+
+await test('ai: hidden 建议只能是 true，hidden:false 不能取消用户隐藏', () => {
+  const out = sanitizeSuggestions([
+    { name: 'meeting-minutes', titleZh: '会议纪要', hidden: false },
+    { name: 'code-review', hidden: true, reason: '长期不用' },
+  ], new Set(['meeting-minutes', 'code-review']));
+  assert.equal('hidden' in out[0], false);
+  assert.equal(out[1].hidden, true);
+  const input = buildOrganizeInput([{ name: 'code-review', description: 'Review code changes' }], { 'code-review': { hidden: true } });
+  assert.equal(input[0].currentHidden, true);
 });
 
 // ---- client 装饰逻辑（VM 中加载 client.js，伪造 window / loader / React） ----
